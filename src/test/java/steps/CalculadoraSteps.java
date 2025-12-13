@@ -36,9 +36,4 @@ public class CalculadoraSteps {
     public void o_resultado_deve_ser(int esperado) {
         assertEquals(esperado, resultado);
     }
-
-    @Then("o resultado da multiplicação deve ser {int}")
-    public void o_resultado_da_multiplicacao_deve_ser(int esperado) {
-        assertEquals(esperado, resultado);
-    }
 }

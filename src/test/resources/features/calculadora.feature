@@ -17,7 +17,7 @@ Feature: Operações básicas da calculadora
   Scenario Outline: Multiplicar dois números
     Given que a calculadora está ligada
     When eu multiplico <a> e <b>
-    Then o resultado da multiplicação deve ser <resultado>
+    Then o resultado deve ser <resultado>
     Examples:
       | a | b | resultado |
       | 2 | 3 | 6         |
