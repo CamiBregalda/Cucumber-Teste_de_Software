@@ -12,8 +12,7 @@ public class CalculadoraSteps {
 
     private Calculadora calc;
     private int resultado;
-
-    private String mensagemErro;
+    private String mensagemErro = "";
 
     @Given("que a calculadora está ligada")
     public void que_a_calculadora_esta_ligada() {
@@ -39,7 +38,6 @@ public class CalculadoraSteps {
     public void eu_divido(int a, int b) {
         try {
             resultado = calc.dividir(a, b);
-            mensagemErro = null;
         } catch (IllegalArgumentException e) {
             mensagemErro = e.getMessage();
         }
@@ -57,6 +55,7 @@ public class CalculadoraSteps {
 
     @Then("deve exibir uma mensagem de erro {string}")
     public void o_resultado_deve_exibir_uma_mensagem_de_erro(String esperado) {
+        assertEquals(mensagemErro, esperado);
         assertThrows(IllegalArgumentException.class, () -> {
             throw new IllegalArgumentException(esperado);
         });
